@@ -26,3 +26,32 @@ python3 simulate.py --distance-km 10 --trials 250000 --seed 7 --csv > results.cs
 | 6G | IMT-2030 scenario | 400 MHz | 256-QAM | 80% | 2 ms |
 
 1G carries analog voice, so the simulator reports digital BER, packet rate, and packet latency as N/A for that generation. The 6G scenario is hypothetical. The profile values are illustrative assumptions. Real networks add effects such as fading, channel coding, retransmissions, scheduling, congestion, and multiple spatial streams. Increasing distance here adds propagation delay only. Change Eb/N0 separately to explore radio quality.
+
+## MATLAB and Simulink
+
+From the repository root, run these commands in MATLAB R2022a or later.
+MATLAB runs the first example on its own. Install Simulink for the block model.
+
+```matlab
+addpath('matlab')
+results = simulate_eras()
+simulinkResults = simulate_eras(Engine="simulink", EbN0dB=20, PacketBytes=512)
+writetable(simulinkResults, 'matlab-results.csv')
+```
+
+Inspect or save an editable Simulink model with these commands.
+
+```matlab
+model = build_eras_model();
+open_system(model)
+save_system(model, 'eras_link_model.slx')
+```
+
+The model evaluates a single link scenario at time zero and exposes BER, payload
+rate, goodput, and latency as output ports. Its default scenario is 5G. The
+`simulate_eras` runner applies the same block model to all six profiles and
+samples bit errors from each modeled BER in MATLAB. The two MATLAB engines use
+the same seeded sampler. Python uses a separate random number generator, so its
+individual sampled errors can differ. MATLAB represents unavailable 1G metrics
+with `NaN`. Keep the repository's `matlab` directory on the MATLAB path when
+running the saved model.
