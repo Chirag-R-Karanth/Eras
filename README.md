@@ -1,5 +1,7 @@
 # Eras cellular network simulator
 
+Start with the [guide to cellular generations and network layers](CELLULAR_ERAS.md) for the history, architecture, and context behind the simulation.
+
 Compare bit error rate (BER), payload data rate, packet goodput, and one-way packet latency across representative 1G–6G cellular profiles. The simulator runs with Python 3.8 or later and uses the standard library.
 
 ```sh
