@@ -55,3 +55,19 @@ the same seeded sampler. Python uses a separate random number generator, so its
 individual sampled errors can differ. MATLAB represents unavailable 1G metrics
 with `NaN`. Keep the repository's `matlab` directory on the MATLAB path when
 running the saved model.
+
+## Python animation
+
+This GIF sweeps Eb/N₀ from 2 to 30 dB and radio path length from 0 to 100 km.
+The BER cursor marks the current scenario. In the goodput panel, the gray bars
+show nominal payload rates and the colored bars show rates after modeled packet
+loss. The latency panel responds to the radio path length. All three panels use
+logarithmic scales for their metrics.
+
+![Animated BER, data rate, and latency comparison](cellular-metrics.gif)
+
+```sh
+python3 -m pip install -r requirements-animation.txt
+python3 animate.py
+python3 animate.py --packet-bytes 512 --max-distance-km 20 --output short-link.gif
+```
